@@ -53,6 +53,7 @@ router_settings:
   retry_after: 1
 
   fallbacks:
+
     - gateway-primary:
         - gateway-claude
         - gateway-gemini
@@ -60,12 +61,31 @@ router_settings:
 
 
 # =====================================================
-# LITELLM
+# LITELLM SETTINGS
 # =====================================================
 
 litellm_settings:
 
+  # ---------------------------------------------
+  # Gateway authentication
+  # ---------------------------------------------
+
   master_key: os.environ/LITELLM_MASTER_KEY
+
+
+  # ---------------------------------------------
+  # Cache
+  # ---------------------------------------------
+
+  cache: true
+
+  cache_params:
+    type: local
+
+
+  # ---------------------------------------------
+  # Guardrails / callbacks
+  # ---------------------------------------------
 
   callbacks:
     - callbacks.guardrails.guardrail_handler
